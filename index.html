@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRUMPDUCK | $TRUMPDUCK — Presidential Swagger on Solana</title>
+  <meta name="description" content="TRUMPDUCK brings presidential swagger, quacky chaos, and unstoppable meme energy to Solana. Buy $TRUMPDUCK on pump.fun." />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Black+Ops+One&family=Cinzel:wght@600;700;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: "#F5B942",
+            amber: "#E08A32",
+            cream: "#F6E7C8",
+            tan: "#C4A574",
+            dusk: "#0B1E2A",
+            river: "#123544",
+            pond: "#0E2836",
+            reed: "#3D5A32",
+          },
+          fontFamily: {
+            ops: ['"Black Ops One"', "cursive"],
+            bang: ["Bangers", "cursive"],
+            cinzel: ["Cinzel", "serif"],
+            outfit: ["Outfit", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --gold: #f5b942;
+      --gold-2: #ffd166;
+      --amber: #e08a32;
+      --orange: #d35400;
+      --cream: #f6e7c8;
+      --tan: #c4a574;
+      --dusk: #0b1e2a;
+      --river: #123544;
+      --pond: #0e2836;
+      --deep: #07141c;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Outfit", sans-serif;
+      background: var(--deep);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    .river-stage {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(180deg, rgba(11, 30, 42, 0.55) 0%, rgba(7, 20, 28, 0.72) 40%, rgba(7, 20, 28, 0.88) 100%),
+        url("river-bg.jpg") center top / cover no-repeat,
+        url("water-tile.jpg") center / 520px repeat;
+    }
+
+    .water-shimmer {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 40% at 50% 0%, rgba(245, 185, 66, 0.18), transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 80%, rgba(18, 53, 68, 0.45), transparent 70%);
+      animation: shimmerShift 18s ease-in-out infinite;
+    }
+
+    @keyframes shimmerShift {
+      0%, 100% { opacity: 1; transform: translateY(0); }
+      50% { opacity: 0.85; transform: translateY(12px); }
+    }
+
+    .gold-text {
+      background: linear-gradient(180deg, #fff3c4 0%, #f5b942 38%, #e08a32 72%, #c47a28 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 4px 18px rgba(245, 185, 66, 0.35));
+    }
+
+    .gold-border {
+      border: 1px solid rgba(245, 185, 66, 0.45);
+      box-shadow:
+        0 0 0 1px rgba(245, 185, 66, 0.12) inset,
+        0 12px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .glass {
+      background: linear-gradient(180deg, rgba(18, 53, 68, 0.62), rgba(11, 30, 42, 0.78));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .dock {
+      background:
+        linear-gradient(180deg, rgba(196, 165, 116, 0.16), rgba(11, 30, 42, 0.82)),
+        repeating-linear-gradient(90deg, rgba(196, 165, 116, 0.08) 0 18px, rgba(11, 30, 42, 0.12) 18px 22px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #ffe08a 0%, #f5b942 42%, #e08a32 100%);
+      color: #1a1208;
+      box-shadow:
+        0 8px 0 #8a4d12,
+        0 16px 32px rgba(224, 138, 50, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+    .btn-gold:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.06);
+      box-shadow:
+        0 11px 0 #8a4d12,
+        0 22px 40px rgba(224, 138, 50, 0.45);
+    }
+    .btn-gold:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #8a4d12, 0 8px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-outline {
+      background: rgba(11, 30, 42, 0.55);
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      box-shadow: 0 0 24px rgba(245, 185, 66, 0.18);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .btn-outline:hover {
+      transform: translateY(-3px);
+      background: rgba(245, 185, 66, 0.12);
+    }
+
+    .logo-ring {
+      border: 4px solid var(--gold);
+      box-shadow:
+        0 0 0 6px rgba(245, 185, 66, 0.18),
+        0 0 40px rgba(245, 185, 66, 0.45),
+        0 20px 50px rgba(0, 0, 0, 0.55);
+      animation: ringPulse 4.5s ease-in-out infinite;
+    }
+    @keyframes ringPulse {
+      0%, 100% { box-shadow: 0 0 0 6px rgba(245, 185, 66, 0.18), 0 0 40px rgba(245, 185, 66, 0.45), 0 20px 50px rgba(0, 0, 0, 0.55); }
+      50% { box-shadow: 0 0 0 10px rgba(245, 185, 66, 0.08), 0 0 60px rgba(245, 185, 66, 0.6), 0 20px 50px rgba(0, 0, 0, 0.55); }
+    }
+
+    .hero-banner {
+      background-image:
+        linear-gradient(180deg, rgba(7, 20, 28, 0.35) 0%, rgba(7, 20, 28, 0.15) 35%, rgba(7, 20, 28, 0.55) 70%, rgba(7, 20, 28, 0.95) 100%),
+        url("banner.jpg");
+      background-size: cover;
+      background-position: center 62%;
+    }
+
+    .ticker {
+      background: linear-gradient(90deg, #8a1f1f, #c45c22, #d4a017, #c45c22, #8a1f1f);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ticker-track {
+      display: inline-flex;
+      animation: ticker 28s linear infinite;
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .wave-wrap { line-height: 0; }
+    .wave-wrap svg { display: block; width: 100%; height: 90px; }
+
+    .ripple {
+      position: absolute;
+      border-radius: 9999px;
+      border: 2px solid rgba(245, 185, 66, 0.28);
+      animation: ripple 8s linear infinite;
+    }
+    @keyframes ripple {
+      0% { transform: scale(0.4); opacity: 0.55; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+
+    .float-duck {
+      position: absolute;
+      opacity: 0.22;
+      animation: swim 22s ease-in-out infinite;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.4));
+    }
+    @keyframes swim {
+      0% { transform: translateX(-10vw) translateY(0) rotate(-4deg); }
+      50% { transform: translateX(40vw) translateY(-12px) rotate(4deg); }
+      100% { transform: translateX(92vw) translateY(6px) rotate(-2deg); }
+    }
+
+    .lily {
+      position: absolute;
+      width: 70px;
+      height: 28px;
+      background: radial-gradient(circle at 40% 40%, #4d7a3a, #2d4f24 70%);
+      border-radius: 50%;
+      opacity: 0.35;
+      animation: drift 16s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes drift {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      50% { transform: translateX(24px) rotate(12deg); }
+    }
+
+    .step-num {
+      background: linear-gradient(180deg, #ffe08a, #e08a32);
+      color: #1a1208;
+      font-family: "Black Ops One", cursive;
+      box-shadow: 0 8px 0 #8a4d12, 0 0 24px rgba(245, 185, 66, 0.35);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      animation: reveal 0.8s ease forwards;
+    }
+    @keyframes reveal {
+      to { opacity: 1; transform: none; }
+    }
+    .d1 { animation-delay: 0.1s; }
+    .d2 { animation-delay: 0.22s; }
+    .d3 { animation-delay: 0.34s; }
+    .d4 { animation-delay: 0.46s; }
+    .d5 { animation-delay: 0.58s; }
+
+    .nav-link {
+      position: relative;
+      letter-spacing: 0.12em;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    .ca-chip:hover { border-color: var(--gold); }
+
+    #toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(180%);
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .reed-bar {
+      height: 70px;
+      background:
+        repeating-linear-gradient(90deg,
+          transparent 0 10px,
+          rgba(61, 90, 50, 0.55) 10px 13px,
+          transparent 13px 22px,
+          rgba(45, 70, 38, 0.7) 22px 24px,
+          transparent 24px 36px);
+      mask-image: linear-gradient(180deg, transparent, #000 40%);
+      pointer-events: none;
+    }
+
+    iframe.chart {
+      background: #0b1e2a;
+    }
+
+    @media (max-width: 768px) {
+      .wave-wrap svg { height: 52px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="river-stage"></div>
+  <div class="water-shimmer"></div>
+
+  <!-- floating pond life -->
+  <svg class="float-duck" style="top: 38%; left: 0; width: 86px; animation-duration: 26s;" viewBox="0 0 80 40" fill="none">
+    <path d="M12 28c8-2 18-3 28 0 6 2 14 2 22-2 2 6-6 10-18 11H24C10 38 6 32 12 28Z" fill="#C4A574"/>
+    <circle cx="58" cy="16" r="10" fill="#1a1a18"/>
+    <circle cx="62" cy="14" r="2.2" fill="#F6E7C8"/>
+    <path d="M68 16c6 0 10 3 10 5-4 1-8 0-10-2l-4-1 4-2Z" fill="#E08A32"/>
+  </svg>
+  <svg class="float-duck" style="top: 72%; left: 0; width: 64px; animation-duration: 32s; animation-delay: -8s;" viewBox="0 0 80 40" fill="none">
+    <path d="M12 28c8-2 18-3 28 0 6 2 14 2 22-2 2 6-6 10-18 11H24C10 38 6 32 12 28Z" fill="#C4A574"/>
+    <circle cx="58" cy="16" r="10" fill="#1a1a18"/>
+    <circle cx="62" cy="14" r="2.2" fill="#F6E7C8"/>
+    <path d="M68 16c6 0 10 3 10 5-4 1-8 0-10-2l-4-1 4-2Z" fill="#E08A32"/>
+  </svg>
+  <div class="lily" style="top: 58%; left: 8%;"></div>
+  <div class="lily" style="top: 82%; left: 78%; animation-delay: -5s;"></div>
+  <div class="lily" style="top: 46%; left: 88%; width: 48px; animation-delay: -2s;"></div>
+
+  <!-- NAV -->
+  <header class="fixed top-0 inset-x-0 z-50">
+    <nav class="glass gold-border mx-3 mt-3 rounded-2xl px-4 py-3 md:px-6 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3 group">
+        <img src="logo.png" alt="TRUMPDUCK logo" class="w-11 h-11 rounded-full object-cover ring-2 ring-gold" />
+        <div class="leading-none">
+          <div class="font-ops text-gold tracking-wide text-lg md:text-xl">TRUMPDUCK</div>
+          <div class="text-[10px] uppercase tracking-[0.28em] text-tan">$TRUMPDUCK</div>
+        </div>
+      </a>
+
+      <div class="hidden lg:flex items-center gap-8 text-xs font-semibold uppercase text-cream/80">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#howto" class="nav-link">How to Buy</a>
+        <a href="#chart" class="nav-link">Chart</a>
+        <a href="#flock" class="nav-link">Flock</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="https://t.me/TRUMPDUCKsol" target="_blank" rel="noopener noreferrer" class="hidden sm:block hover:scale-110 transition" aria-label="Telegram">
+          <img src="tg.png" alt="Telegram" class="w-8 h-8 rounded-full" />
+        </a>
+        <a href="https://x.com/TRUMPDUCKsol" target="_blank" rel="noopener noreferrer" class="hidden sm:block hover:scale-110 transition" aria-label="X">
+          <img src="x.png" alt="X / Twitter" class="w-8 h-8 rounded-full ring-1 ring-white/20" />
+        </a>
+        <a href="https://swap.pump.fun/?input=So11111111111111111111111111111111111111112&output=TBA" target="_blank" rel="noopener noreferrer" class="btn-gold font-ops text-sm px-4 py-2 rounded-xl tracking-wide">
+          BUY NOW
+        </a>
+        <button id="menuBtn" class="lg:hidden text-gold text-2xl leading-none px-1" aria-label="Open menu">☰</button>
+      </div>
+    </nav>
+    <div id="mobileMenu" class="hidden lg:hidden glass gold-border mx-3 mt-2 rounded-2xl p-5 space-y-4 text-sm uppercase tracking-widest">
+      <a href="#about" class="block">About</a>
+      <a href="#howto" class="block">How to Buy</a>
+      <a href="#chart" class="block">Chart</a>
+      <a href="#flock" class="block">Flock</a>
+      <div class="flex gap-4 pt-2">
+        <a href="https://t.me/TRUMPDUCKsol" target="_blank" rel="noopener noreferrer"><img src="tg.png" alt="Telegram" class="w-9 h-9 rounded-full" /></a>
+        <a href="https://x.com/TRUMPDUCKsol" target="_blank" rel="noopener noreferrer"><img src="x.png" alt="X" class="w-9 h-9 rounded-full" /></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero-banner min-h-screen relative flex items-end md:items-center pt-28 pb-24">
+      <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="ripple" style="width:220px;height:220px;left:8%;bottom:12%;"></div>
+        <div class="ripple" style="width:160px;height:160px;right:14%;bottom:22%;animation-delay:-3s;"></div>
+        <div class="ripple" style="width:280px;height:280px;left:42%;bottom:8%;animation-delay:-5s;"></div>
+      </div>
+
+      <div class="relative z-10 w-full max-w-6xl mx-auto px-5 grid md:grid-cols-[auto_1fr] gap-8 md:gap-12 items-center">
+        <div class="reveal d1 mx-auto md:mx-0">
+          <div class="relative">
+            <img src="logo.png" alt="TRUMPDUCK commander" class="w-44 h-44 sm:w-56 sm:h-56 md:w-72 md:h-72 rounded-full object-cover logo-ring" />
+            <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-gold text-dusk font-ops text-[10px] tracking-[0.2em] px-3 py-1 rounded-full whitespace-nowrap shadow-lg">
+              COMMANDER
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center md:text-left">
+          <p class="reveal d1 font-cinzel text-gold tracking-[0.35em] text-xs sm:text-sm mb-3">SOLANA MEME COMMAND</p>
+          <h1 class="reveal d2 font-ops gold-text text-5xl sm:text-7xl md:text-8xl leading-none mb-2">TRUMPDUCK</h1>
+          <p class="reveal d2 font-bang text-3xl sm:text-4xl text-cream/90 tracking-wide mb-5">$TRUMPDUCK</p>
+          <p class="reveal d3 max-w-xl mx-auto md:mx-0 text-base sm:text-lg text-cream/85 leading-relaxed mb-7">
+            TRUMPDUCK brings presidential swagger, quacky chaos, and unstoppable meme energy to Solana!
+          </p>
+
+          <div class="reveal d4 dock gold-border rounded-2xl p-3 sm:p-4 mb-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 max-w-xl mx-auto md:mx-0">
+            <div class="flex-1 min-w-0">
+              <div class="text-[10px] uppercase tracking-[0.28em] text-tan mb-1">Contract Address</div>
+              <code id="caValue" class="block truncate font-mono text-gold text-sm sm:text-base">TBA</code>
+            </div>
+            <button id="copyCa" class="btn-gold ca-chip rounded-xl px-4 py-2.5 font-ops text-sm tracking-wide shrink-0">
+              COPY CA
+            </button>
+          </div>
+
+          <div class="reveal d5 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+            <a href="https://swap.pump.fun/?input=So11111111111111111111111111111111111111112&output=TBA" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex items-center justify-center gap-2 rounded-2xl px-8 py-4 font-ops text-lg tracking-wide">
+              BUY NOW
+              <span aria-hidden="true">🦆</span>
+            </a>
+            <a href="https://dexscreener.com/solana/TBA" target="_blank" rel="noopener noreferrer" class="btn-outline inline-flex items-center justify-center gap-2 rounded-2xl px-8 py-4 font-ops text-lg tracking-wide">
+              CHART
+              <span aria-hidden="true">📈</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ticker -->
+    <div class="ticker py-2.5 text-dusk font-ops text-sm tracking-widest">
+      <div class="ticker-track">
+        <span class="px-6">🦆 QUACK QUACK QUACK</span>
+        <span class="px-6">★ $TRUMPDUCK</span>
+        <span class="px-6">MAKE THE POND GREAT AGAIN</span>
+        <span class="px-6">PRESIDENTIAL SWAGGER</span>
+        <span class="px-6">QUACKY CHAOS</span>
+        <span class="px-6">UNSTOPPABLE MEME ENERGY</span>
+        <span class="px-6">SOLANA</span>
+        <span class="px-6">🦆 QUACK QUACK QUACK</span>
+        <span class="px-6">★ $TRUMPDUCK</span>
+        <span class="px-6">MAKE THE POND GREAT AGAIN</span>
+        <span class="px-6">PRESIDENTIAL SWAGGER</span>
+        <span class="px-6">QUACKY CHAOS</span>
+        <span class="px-6">UNSTOPPABLE MEME ENERGY</span>
+        <span class="px-6">SOLANA</span>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about" class="relative py-20 md:py-28">
+      <div class="wave-wrap absolute -top-px inset-x-0 rotate-180 opacity-80">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#0b1e2a" d="M0,40 C240,90 480,0 720,40 C960,80 1200,10 1440,50 L1440,90 L0,90 Z"/></svg>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="text-center mb-14">
+          <p class="font-cinzel text-gold tracking-[0.4em] text-xs mb-3">THE BRIEFING</p>
+          <h2 class="font-ops gold-text text-4xl sm:text-5xl md:text-6xl">THE POND HAS A PRESIDENT</h2>
+          <p class="mt-5 max-w-2xl mx-auto text-cream/75">
+            One flock. One ticker. Infinite quacks. $TRUMPDUCK is the most based bird on Solana — a golden-hour commander leading the river army from the banks to the charts.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="glass gold-border rounded-3xl p-7 hover:-translate-y-1 transition duration-300">
+            <div class="text-4xl mb-4">🎖️</div>
+            <h3 class="font-ops text-gold text-2xl mb-3">Presidential Swagger</h3>
+            <p class="text-cream/75 leading-relaxed">
+              Beret on. Flock behind him. Sunset on the river. TRUMPDUCK doesn't ask for permission — he waddles in like he already won the debate.
+            </p>
+          </article>
+          <article class="glass gold-border rounded-3xl p-7 hover:-translate-y-1 transition duration-300">
+            <div class="text-4xl mb-4">🦆</div>
+            <h3 class="font-ops text-gold text-2xl mb-3">Quacky Chaos</h3>
+            <p class="text-cream/75 leading-relaxed">
+              Serious energy, unserious bird. The pond is loud, the memes are louder, and every candle looks like a duck taking off.
+            </p>
+          </article>
+          <article class="glass gold-border rounded-3xl p-7 hover:-translate-y-1 transition duration-300">
+            <div class="text-4xl mb-4">⚡</div>
+            <h3 class="font-ops text-gold text-2xl mb-3">Unstoppable Energy</h3>
+            <p class="text-cream/75 leading-relaxed">
+              Born on Solana, launched into the timeline. No sleep. No retreat. Just $TRUMPDUCK and a river that never stops moving.
+            </p>
+          </article>
+        </div>
+
+        <div class="mt-12 grid sm:grid-cols-4 gap-4">
+          <div class="dock gold-border rounded-2xl p-5 text-center">
+            <div class="text-[10px] tracking-[0.25em] uppercase text-tan">Name</div>
+            <div class="font-ops text-gold text-xl mt-1">TRUMPDUCK</div>
+          </div>
+          <div class="dock gold-border rounded-2xl p-5 text-center">
+            <div class="text-[10px] tracking-[0.25em] uppercase text-tan">Symbol</div>
+            <div class="font-ops text-gold text-xl mt-1">$TRUMPDUCK</div>
+          </div>
+          <div class="dock gold-border rounded-2xl p-5 text-center">
+            <div class="text-[10px] tracking-[0.25em] uppercase text-tan">Chain</div>
+            <div class="font-ops text-gold text-xl mt-1">SOLANA</div>
+          </div>
+          <div class="dock gold-border rounded-2xl p-5 text-center">
+            <div class="text-[10px] tracking-[0.25em] uppercase text-tan">Launch</div>
+            <div class="font-ops text-gold text-xl mt-1">PUMP.FUN</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW TO BUY -->
+    <section id="howto" class="relative py-20 md:py-28">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="text-center mb-14">
+          <p class="font-cinzel text-gold tracking-[0.4em] text-xs mb-3">MISSION BRIEF</p>
+          <h2 class="font-ops gold-text text-4xl sm:text-5xl md:text-6xl">HOW TO BUY</h2>
+          <p class="mt-5 max-w-2xl mx-auto text-cream/75">
+            Four steps. Robinhood ETH in, $TRUMPDUCK out. Join the river army without getting lost in the reeds.
+          </p>
+        </div>
+
+        <ol class="grid md:grid-cols-2 gap-6">
+          <li class="glass gold-border rounded-3xl p-7 flex gap-5">
+            <div class="step-num shrink-0 w-14 h-14 rounded-2xl grid place-items-center text-2xl">1</div>
+            <div>
+              <h3 class="font-ops text-gold text-xl mb-2">Grab ETH on Robinhood</h3>
+              <p class="text-cream/75 leading-relaxed">
+                Open the Robinhood app and buy Ethereum (ETH) with USD. Turn on crypto withdrawals so your ETH can leave the nest.
+              </p>
+            </div>
+          </li>
+          <li class="glass gold-border rounded-3xl p-7 flex gap-5">
+            <div class="step-num shrink-0 w-14 h-14 rounded-2xl grid place-items-center text-2xl">2</div>
+            <div>
+              <h3 class="font-ops text-gold text-xl mb-2">Send ETH to Phantom</h3>
+              <p class="text-cream/75 leading-relaxed">
+                Install <span class="text-gold">Phantom</span>. Copy your Ethereum / EVM receive address and withdraw Robinhood ETH straight into the wallet.
+              </p>
+            </div>
+          </li>
+          <li class="glass gold-border rounded-3xl p-7 flex gap-5">
+            <div class="step-num shrink-0 w-14 h-14 rounded-2xl grid place-items-center text-2xl">3</div>
+            <div>
+              <h3 class="font-ops text-gold text-xl mb-2">Bridge ETH → SOL</h3>
+              <p class="text-cream/75 leading-relaxed">
+                In Phantom, swap that ETH onto Solana. Convert to SOL so you have pond fuel for gas and the $TRUMPDUCK buy.
+              </p>
+            </div>
+          </li>
+          <li class="glass gold-border rounded-3xl p-7 flex gap-5">
+            <div class="step-num shrink-0 w-14 h-14 rounded-2xl grid place-items-center text-2xl">4</div>
+            <div>
+              <h3 class="font-ops text-gold text-xl mb-2">Swap for $TRUMPDUCK</h3>
+              <p class="text-cream/75 leading-relaxed">
+                Hit <span class="text-gold">Buy Now</span>, confirm the official CA, and swap SOL for $TRUMPDUCK on pump.fun. Welcome to the flock.
+              </p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="https://swap.pump.fun/?input=So11111111111111111111111111111111111111112&output=TBA" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex items-center justify-center rounded-2xl px-8 py-4 font-ops text-lg">
+            BUY $TRUMPDUCK
+          </a>
+          <button type="button" id="copyCa2" class="btn-outline rounded-2xl px-8 py-4 font-ops text-lg">
+            COPY CA
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHART -->
+    <section id="chart" class="relative py-20 md:py-28">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="text-center mb-10">
+          <p class="font-cinzel text-gold tracking-[0.4em] text-xs mb-3">LIVE POND CAM</p>
+          <h2 class="font-ops gold-text text-4xl sm:text-5xl md:text-6xl">CHART</h2>
+          <p class="mt-4 text-cream/70">Watch the river move in real time on Dexscreener.</p>
+        </div>
+
+        <div class="gold-border rounded-3xl overflow-hidden bg-dusk shadow-2xl">
+          <div class="dock px-5 py-3 flex items-center justify-between gap-3 border-b border-gold/20">
+            <span class="font-ops text-gold tracking-wide">$TRUMPDUCK // DEXSCREENER</span>
+            <a href="https://dexscreener.com/solana/TBA" target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-widest text-cream/70 hover:text-gold">Open full chart →</a>
+          </div>
+          <iframe
+            class="chart w-full h-[420px] md:h-[560px] border-0"
+            title="TRUMPDUCK Dexscreener chart"
+            loading="lazy"
+            src="https://dexscreener.com/solana/TBA?embed=1&loadChartSettings=0&trades=0&tabs=0&info=0&chartLeftToolbar=0&chartTheme=dark&theme=dark&chartStyle=0&chartType=usd&interval=15"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLOCK / COMMUNITY -->
+    <section id="flock" class="relative py-20 md:py-28">
+      <div class="max-w-5xl mx-auto px-5 text-center">
+        <p class="font-cinzel text-gold tracking-[0.4em] text-xs mb-3">ASSEMBLE</p>
+        <h2 class="font-ops gold-text text-4xl sm:text-5xl md:text-6xl mb-5">JOIN THE FLOCK</h2>
+        <p class="max-w-2xl mx-auto text-cream/75 mb-10">
+          The commander is already on the riverbank. Telegram for the war room. X for the victory laps. Chart for the candles. Buy for the bag.
+        </p>
+
+        <div class="grid sm:grid-cols-2 gap-5 max-w-2xl mx-auto">
+          <a href="https://t.me/TRUMPDUCKsol" target="_blank" rel="noopener noreferrer" class="glass gold-border rounded-3xl p-8 flex flex-col items-center gap-4 hover:-translate-y-1 transition">
+            <img src="tg.png" alt="Telegram" class="w-16 h-16 rounded-full" />
+            <div class="font-ops text-gold text-xl">TELEGRAM</div>
+            <div class="text-cream/60 text-sm">@TRUMPDUCKsol</div>
+          </a>
+          <a href="https://x.com/TRUMPDUCKsol" target="_blank" rel="noopener noreferrer" class="glass gold-border rounded-3xl p-8 flex flex-col items-center gap-4 hover:-translate-y-1 transition">
+            <img src="x.png" alt="X" class="w-16 h-16 rounded-full ring-1 ring-white/20" />
+            <div class="font-ops text-gold text-xl">X / TWITTER</div>
+            <div class="text-cream/60 text-sm">@TRUMPDUCKsol</div>
+          </a>
+        </div>
+
+        <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="https://swap.pump.fun/?input=So11111111111111111111111111111111111111112&output=TBA" target="_blank" rel="noopener noreferrer" class="btn-gold rounded-2xl px-8 py-4 font-ops text-lg">BUY NOW</a>
+          <a href="https://dexscreener.com/solana/TBA" target="_blank" rel="noopener noreferrer" class="btn-outline rounded-2xl px-8 py-4 font-ops text-lg">CHART</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="reed-bar"></div>
+  <div class="wave-wrap">
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#07141c" d="M0,30 C180,80 360,10 540,40 C720,70 900,15 1080,45 C1260,75 1350,20 1440,40 L1440,90 L0,90 Z"/></svg>
+  </div>
+
+  <footer class="bg-[#07141c] pt-4 pb-10">
+    <div class="max-w-6xl mx-auto px-5 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <img src="logo.png" alt="" class="w-12 h-12 rounded-full object-cover ring-2 ring-gold" />
+        <div>
+          <div class="font-ops text-gold">TRUMPDUCK</div>
+          <div class="text-[10px] tracking-[0.28em] text-tan">$TRUMPDUCK ON SOLANA</div>
+        </div>
+      </div>
+      <p class="text-cream/45 text-xs text-center max-w-md">
+        $TRUMPDUCK is a meme coin with no intrinsic value or expectation of financial return. Crypto is risky. Quack at your own risk.
+      </p>
+      <div class="flex items-center gap-4">
+        <a href="https://t.me/TRUMPDUCKsol" target="_blank" rel="noopener noreferrer"><img src="tg.png" alt="Telegram" class="w-9 h-9 rounded-full" /></a>
+        <a href="https://x.com/TRUMPDUCKsol" target="_blank" rel="noopener noreferrer"><img src="x.png" alt="X" class="w-9 h-9 rounded-full" /></a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="glass gold-border rounded-full px-5 py-2.5 font-ops text-gold tracking-wide text-sm">
+    COPIED — QUACK QUACK
+  </div>
+
+  <script>
+    const CA = "TBA";
+    const toast = document.getElementById("toast");
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    async function copyCa() {
+      try {
+        await navigator.clipboard.writeText(CA);
+      } catch (err) {
+        const ta = document.createElement("textarea");
+        ta.value = CA;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    document.getElementById("copyCa").addEventListener("click", copyCa);
+    document.getElementById("copyCa2").addEventListener("click", copyCa);
+
+    menuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+    mobileMenu.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+    });
+  </script>
+</body>
+</html>
